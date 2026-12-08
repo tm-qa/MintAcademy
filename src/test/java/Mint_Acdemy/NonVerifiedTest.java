@@ -28,7 +28,8 @@ public class NonVerifiedTest extends TestBase {
         nvu = new Non_Verified_user();
         lp = new LoginPage();
         util = new TestUtil();
-        driver.get(prop.getProperty("URL"));
+        driver.get(System.getProperty("url"));
+        //driver.get(prop.getProperty("URL"));
         Thread.sleep(2000);
         lp.commonLoginElements();
         url = driver.getCurrentUrl();
