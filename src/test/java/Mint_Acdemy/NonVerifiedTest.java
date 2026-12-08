@@ -39,7 +39,7 @@ public class NonVerifiedTest extends TestBase {
 //        lp.commonLoginElements();
 //    }
 
-    @Test
+    @Test()
     public void academy() throws IOException, InterruptedException {
         System.out.println(url);
     //   login();
