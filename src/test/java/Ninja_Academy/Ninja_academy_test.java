@@ -39,7 +39,13 @@ public class Ninja_academy_test extends TestBase {
     @Test
     public void Academy() throws InterruptedException {
         NinjaAcademy.NinjaAcademy();
+    }
+    @Test
+    public void ExploreAcademy() throws InterruptedException {
         NinjaAcademy.NinjaExploreAcademy();
+    }
+    @Test
+    public void verifyAllCourseFilters() throws InterruptedException {
         NinjaAcademy.verifyAllCourseFilters();
     }
 }

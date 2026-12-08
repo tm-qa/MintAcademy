@@ -158,6 +158,7 @@ public class Non_Verified_user extends TestBase {
 
     }
     public void ExploreAcademy() throws InterruptedException {
+        TestUtil.click(Academy, "Academy clicked");
 
         TestUtil.click(Webinar, "webinar section Click ");
         Thread.sleep(7000);

@@ -42,11 +42,13 @@ public class NonVerifiedTest extends TestBase {
     @Test()
     public void academy() throws IOException, InterruptedException {
         System.out.println(url);
-    //   login();
         nvu.Academy();
+   }
+    @Test()
+    public void ExploreAcademy() throws IOException, InterruptedException {
+        System.out.println(url);
         nvu.ExploreAcademy();
-
-//    }
+    }
 //    @Test
 //    public void PartnerVerify() throws IOException, InterruptedException {
 ////      driver.get(url);
@@ -56,4 +58,4 @@ public class NonVerifiedTest extends TestBase {
 //    }
 
 
-}}
+}

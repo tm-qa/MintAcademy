@@ -120,7 +120,7 @@ public class Ninja_academy_user extends TestBase {
 
     }
     public void NinjaExploreAcademy() throws InterruptedException {
-
+        TestUtil.click(NInjaCta, "Ninja Academy cta clicked");
         TestUtil.click(Downloadables, "Downloadables section Click ");
         Thread.sleep(3000);
         driver.navigate().back();
@@ -158,6 +158,7 @@ public class Ninja_academy_user extends TestBase {
     }
 
     public void verifyAllCourseFilters() {
+        TestUtil.click(NInjaCta, "Ninja Academy cta clicked");
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 
