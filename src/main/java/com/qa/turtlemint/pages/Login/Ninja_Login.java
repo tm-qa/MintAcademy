@@ -1,4 +1,4 @@
-package com.qa.turtlemint.pages.NINJA;
+package com.qa.turtlemint.pages.Login;
 
 import com.qa.turtlemint.base.TestBase;
 import com.qa.turtlemint.util.LogUtils;
@@ -50,30 +50,6 @@ public class Ninja_Login extends TestBase {
         }
     }
 
-    public static void loginWithMobileAndOTPOPS() {
-        try {
-
-            WebElement mobile = driver.findElement(By.xpath("//input[@placeholder=\"Enter Your Mobile Number\"]"));
-//            mobile.sendKeys(prop.getProperty("loginMobile"));
-            mobile.sendKeys("6999912345");
-
-            driver.findElement(By.xpath("//span[text()=\"Continue\"]")).click();
-
-
-            WebElement otp = driver.findElement(By.xpath("//input[@placeholder=\"Enter OTP\"]"));
-//           otp.sendKeys(prop.getProperty("loginOtp"));
-            otp.sendKeys("1234");
-
-            driver.findElement(By.xpath("//span[text()=\"Submit\"]")).click();
-
-            LogUtils.info("Login completed");
-            Thread.sleep(5000);
-
-        } catch (Exception e) {
-            LogUtils.error("Login failed", e);
-        }
-    }
-
     public void NinjaLogin() throws Exception {
         //               driver.get("https://ninja.turtlemint.com/login");
 //
@@ -93,23 +69,4 @@ public class Ninja_Login extends TestBase {
 
     }
 
-    public void NinjaLoginOps() throws Exception {
-        //               driver.get("https://ninja.turtlemint.com/login");
-//
-//      //  driver.get(prop.getProperty("pmurl"));
-//      //  driver.get(System.getProperty("ninjaurl"));
-
-        setPlatformCookie("APP");
-        Thread.sleep(3000);
-        driver.navigate().refresh();
-
-        loginWithMobileAndOTPOPS();
-
-        setPlatformCookie("WEB_APP");
-        driver.navigate().refresh();
-
-//        public static String generateRandomString(int count) { /* ... */ return ""; }
-//        public static long generateRandomMobileNumber() { /* ... */ return 0; }
-
-    }
 }

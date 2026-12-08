@@ -22,7 +22,9 @@
         <classes>
 
 
-            <class name="NinjaLogin.ninjaLogin"></class>
+            <class name="Mint_Acdemy.NonVerifiedTest"></class>
+            <class name="Ninja_Academy.Ninja_academy_test"></class>
+
         </classes>
 
     </test>

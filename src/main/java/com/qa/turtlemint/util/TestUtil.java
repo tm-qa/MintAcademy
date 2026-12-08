@@ -8,6 +8,7 @@ import com.github.javafaker.Faker;
 import com.qa.turtlemint.base.TestBase;
 import com.qa.turtlemint.commands.WebCommands;
 
+import java.io.*;
 import java.util.*;
 
 import io.qameta.allure.Allure;
@@ -23,9 +24,6 @@ import org.openqa.selenium.support.ui.*;
 import org.testng.Assert;
 
 import java.awt.image.BufferedImage;
-import java.io.ByteArrayInputStream;
-import java.io.File;
-import java.io.IOException;
 import java.sql.Timestamp;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
@@ -37,6 +35,10 @@ import static com.qa.turtlemint.base.TestBase.driver;
 import static com.qa.turtlemint.base.TestBase.prop;
 
 public class TestUtil extends TestBase {
+    public static String latestOtp;
+    public static String generatedPAN;
+
+
     @FindBy(xpath = "//select[@class=\"dateWrapperSelect\"][2]")
     WebElement monthselect;
     @FindBy(xpath = "//select[@class=\"dateWrapperSelect\"]")
@@ -111,6 +113,7 @@ public class TestUtil extends TestBase {
         LogUtils.info(msg);
     }
 
+
     public static void clear(WebElement element, String msg) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         wait.until(ExpectedConditions.elementToBeClickable(element));
@@ -169,12 +172,15 @@ public class TestUtil extends TestBase {
 //        });
 //    }
 
+
     public static void FrameSwitch(By element,String msg){
         WebDriverWait  wait = new WebDriverWait(driver,Duration.ofSeconds(20));
         wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(element));
         LogUtils.info(msg);
 
     }
+
+
 
     public static WebElement fluentWait(By locator, String msg) {
         Wait<WebDriver> wait = new FluentWait<>(driver)
@@ -303,6 +309,96 @@ public class TestUtil extends TestBase {
             sb.append(chars.charAt(rnd.nextInt(chars.length())));
         plno = sb.toString();
         return plno;
+    }
+    public static String generatePAN() {
+        String letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        Random random = new Random();
+
+        StringBuilder pan = new StringBuilder();
+
+        // First 4 random letters
+        for (int i = 0; i < 4; i++) {
+            pan.append(letters.charAt(random.nextInt(letters.length())));
+        }
+
+        // 5th letter should always be 'P'
+        pan.append('P');
+
+        // Next 4 digits
+        pan.append(random.nextInt(9000) + 1000);
+
+        // Last letter
+        pan.append(letters.charAt(random.nextInt(letters.length())));
+
+        return pan.toString();
+    }
+    public static String getLatestOtpFromLogs(String phoneNumber, String podName, String namespace) throws IOException, InterruptedException {
+//        String update = String.format("aws eks --region ap-south-1 update-kubeconfig --name feature --profile consumer-eks-stage-746564851485");
+//        Process updateProfile = Runtime.getRuntime().exec(new String[]{"bash", "-c", update});
+//        updateProfile.waitFor();
+
+        // Build the command to fetch logs for the specific phone number
+        String command = String.format("kubectl logs %s -n %s --tail=1000 | grep '%s'", podName, namespace, phoneNumber);
+
+        // Run the command in bash
+        Process process = Runtime.getRuntime().exec(new String[]{"bash", "-c", command});
+
+        // Read the output line by line
+        BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+//        BufferedReader readerError = new BufferedReader(new InputStreamReader(process.getErrorStream()));
+
+        String line;
+        latestOtp = null;
+        String latestTimestamp = "";
+//        while ((line = readerError.readLine()) != null) {
+//            System.out.println(line); // error messages, e.g., Forbidden
+//        }
+
+        while ((line = reader.readLine()) != null) {
+            // Check if line has OTP for the specific phone number
+            if (line.contains("Generated OTP") && line.contains(phoneNumber)) {
+                // Example log: 2025-10-14T06:07:00.566Z [auth-service] info: Generated OTP for 8208805844 is 1234 :
+
+                // Extract timestamp (first 24 characters)
+                String timestamp = line.substring(0, 24).trim();
+
+                // Extract OTP using split instead of regex
+//                String otp = line.split("is ")[1].trim().split(" ")[0];
+                String otp = line.replaceAll(".*is\\s+", "").trim();
+                System.out.println("OTP VALUE = " + otp);
+
+                // Save as latest OTP
+                latestTimestamp = timestamp;
+                TestUtil.latestOtp = otp;
+
+            }
+        }
+
+        // Clean up resources
+        process.waitFor();
+        reader.close();
+        process.destroy();
+
+        // Print result
+        if (latestOtp == null) {
+            System.out.println("❌ OTP not found for " + phoneNumber);
+        } else {
+            System.out.println("✅ Latest OTP for " + phoneNumber + " (time: " + latestTimestamp + ") -> " + latestOtp);
+        }
+//        String[] laOtp = latestOtp.split(""); ///"" This means split between every character
+////        for (String digit : laOtp) {
+////            System.out.println(digit);
+////            // In your mobile automation, you can enter each digit separately here
+////        }
+//        Digi1 = laOtp[0];
+//        Digi2 = laOtp[1];
+//        Digi3 = laOtp[2];
+//        Digi4 = laOtp[3];
+        return TestUtil.latestOtp;
+    }
+
+    public static String generateRandomEmail() {
+        return "test" + UUID.randomUUID().toString().substring(0, 5) + "@gmail.com";
     }
 
     public static String getRandomTransactionNo() {
