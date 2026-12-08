@@ -10,7 +10,7 @@ import org.testng.annotations.Test;
 import util.iTestListener;
 
 @Listeners(iTestListener.class)
-@Test(groups = {"Academy","NonVerifiedTest"})
+@Test(groups = {"Academy","Ninja_academy"})
 public class Ninja_academy_test extends TestBase {
 
     public Ninja_academy_test() {
