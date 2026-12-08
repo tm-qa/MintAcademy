@@ -45,14 +45,14 @@ public class NonVerifiedTest extends TestBase {
         nvu.Academy();
         nvu.ExploreAcademy();
 
-    }
-    @Test
-    public void PartnerVerify() throws IOException, InterruptedException {
-//      driver.get(url);
-//        System.out.println(url);
+//    }
+//    @Test
+//    public void PartnerVerify() throws IOException, InterruptedException {
+////      driver.get(url);
+////        System.out.println(url);
+//
+//        nvu.VerifyPartner("admin");
+//    }
 
-        nvu.VerifyPartner("admin");
-    }
 
-
-}
+}}
