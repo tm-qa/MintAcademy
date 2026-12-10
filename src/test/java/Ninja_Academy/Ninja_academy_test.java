@@ -9,6 +9,8 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import util.iTestListener;
 
+import java.io.IOException;
+
 @Listeners(iTestListener.class)
 @Test(groups = {"Academy","Ninja_academy"})
 public class Ninja_academy_test extends TestBase {
@@ -37,11 +39,11 @@ public class Ninja_academy_test extends TestBase {
     }
 
     @Test
-    public void Academy() throws InterruptedException {
+    public void Academy() throws InterruptedException, IOException {
         NinjaAcademy.NinjaAcademy();
     }
     @Test
-    public void ExploreAcademy() throws InterruptedException {
+    public void ExploreAcademy() throws InterruptedException, IOException {
         NinjaAcademy.NinjaExploreAcademy();
     }
     @Test
